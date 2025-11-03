@@ -1,0 +1,42 @@
+import java.util.*;
+
+public class findtherun {
+
+    public static void runningMedian(int[] arr) {
+        PriorityQueue<Integer> minPQ = new PriorityQueue<>();
+        PriorityQueue<Integer> maxPQ = new PriorityQueue<>(Collections.reverseOrder());
+
+        for (int num : arr) {
+            if (maxPQ.isEmpty() || num <= maxPQ.peek()) {
+                maxPQ.add(num);
+            } else {
+                minPQ.add(num);
+            }
+
+            if (maxPQ.size() > minPQ.size() + 1) {
+                minPQ.add(maxPQ.poll());
+            } else if (minPQ.size() > maxPQ.size()) {
+                maxPQ.add(minPQ.poll());
+            }
+
+            double median;
+            if (maxPQ.size() == minPQ.size()) {
+                median = (maxPQ.peek() + minPQ.peek()) / 2.0;
+            } else {
+                median = maxPQ.peek();
+            }
+
+            System.out.printf("%.1f\n", median);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int N = scanner.nextInt();
+        int[] arr = new int[N];
+        for (int i = 0; i < N; i++) {
+            arr[i] = scanner.nextInt();
+        }
+        runningMedian(arr);
+    }
+}
