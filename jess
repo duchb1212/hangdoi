@@ -1,0 +1,29 @@
+import java.util.*;
+
+public class jess {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int N = scanner.nextInt();
+        int K = scanner.nextInt();
+
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        for (int i = 0; i < N; i++) {
+            pq.add(scanner.nextInt());
+        }
+
+        int steps = 0;
+        while (pq.size() > 1 && pq.peek() < K) {
+            int m1 = pq.poll();
+            int m2 = pq.poll();
+            int newSweet = m1 + 2 * m2;
+            pq.add(newSweet);
+            steps++;
+        }
+
+        if (pq.peek() != null && pq.peek() >= K) {
+            System.out.println(steps);
+        } else {
+            System.out.println(-1);
+        }
+    }
+}
