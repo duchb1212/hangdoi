@@ -1,0 +1,16 @@
+import java.util.*;
+
+public class javastring {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        sc.close();
+
+        String reversed = new StringBuilder(s).reverse().toString();
+        if (s.equals(reversed)) {
+            System.out.println("Yes");
+        } else {
+            System.out.println("No");
+        }
+    }
+}
